@@ -1,0 +1,375 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 75px 425px auto;
+    height: 100vh;
+    font-family: "Roboto", sans-serif;
+    transition: 0.6s ease;
+}
+
+.main_navbar-hidden {
+    grid-template-columns: 75px 0 auto;
+}
+
+.sidebar {
+    background: linear-gradient(#755caf, #3f3186);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.sidebar__icon {
+    height: 30px;
+    width: 30px;
+    transition: transform 0.3s ease;
+}
+
+.sidebar__icon.rotated {
+    transform:  rotate(90deg);
+}
+
+.sidebar__icon:hover {
+    cursor: pointer;
+}
+
+.navbar {
+    display: grid;
+    grid-template-rows: 75px calc(100vh - 75px);
+    overflow: hidden;
+}
+
+.navbar__controlpanel {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+    background: #f0f0f0;
+    border-right: 3px solid #d3d3d3;
+    border-bottom: 3px solid #d3d3d3;
+}
+
+.create-btn {
+    width: 45px;
+    height: 45px;
+    background: #856cc3;
+    color: white;
+    border-radius: 10px;
+    font-size: 30px;
+
+}
+
+.create-btn:hover {
+    color: lightgray;
+    transition: 0.2s ease;
+}
+
+.navbar__content {
+    overflow-y: auto;
+    background: #e1e1e1;
+}
+
+.navbar__content::-webkit-scrollbar {
+    display: none;
+}
+
+.navbar__controlpanel-input {
+    height: 40px;
+    width: 175px;
+    outline: none;
+    font-family: "Roboto", sans-serif;
+}
+
+.navbar__controlpanel-input:active {
+    outline: none;
+}
+
+.navbar__content-month {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    padding-left: 20px;
+    font-size: 15px;
+    border-right: 3px solid #d3d3d3;
+    border-bottom: 2px solid #d3d3d3;
+}
+
+.navbar__content-note {
+    display: grid;
+    grid-template-columns: 1fr 5fr;
+    border-right: 3px solid #d3d3d3;
+    border-bottom: 2px solid #d3d3d3;
+    border-left: 5px solid #e1e1e1;
+}
+
+.navbar__content-note:hover {
+    cursor: pointer;
+    border-left: 5px solid #856cc3;
+    transition: 0.2s ease
+}
+
+.active-note {
+    border-left: 5px solid #856cc3;
+    background-color: white;
+}
+
+.navbar__content-note-date {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.num {
+    font-size: 30px;
+}
+
+.word {
+    font-size: 25px;
+}
+
+.fullDate {
+    font-size: 15px;
+}
+
+.navbar__content-note-textpiece {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px;
+    font-size: 17px;
+    border-left: 2px solid #d3d3d3;
+}
+
+.navbar__content-note-textpiece b {
+    font-size: 20px;
+}
+
+.editor {
+    display: grid;
+    grid-template-rows: 75px 41px calc(100vh - 116px);
+}
+
+.editor__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 3px solid #d3d3d3;
+}
+
+.editor__top-switch {
+    color: #b7b7b7;
+    font-size: 35px;
+    display: flex;
+    gap: 30px;
+}
+
+button {
+    background: none;
+    color: inherit;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    outline: inherit;
+}
+
+button:hover {
+    color: #767676;
+}
+
+
+.trash-can {
+    background: black;
+    height: 30px;
+    width: 30px;
+}
+
+.editor__tools {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 2px solid #d3d3d3;
+}
+
+.editor__tools button {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    background: transparent;
+    cursor: pointer;
+}
+
+.editor__tools button:hover {
+    background: #e5e7eb;
+}
+
+.editor__tools button.is-active {
+    background: #111827;
+    color: #fff;
+}
+
+.tiptap {
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0 0 0.375rem 0.375rem;
+    min-height: 10rem;
+    outline: none;
+}
+
+.tiptap p {
+    margin: 0.5rem 0;
+}
+
+.tiptap h1,
+.tiptap h2,
+.tiptap h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.tiptap ul,
+.tiptap ol {
+    padding-left: 1.5rem;
+}
+
+.tiptap pre {
+    background: #111827;
+    color: #f3f4f6;
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.tiptap code {
+    background: #f3f4f6;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.tiptap pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.editor__content {
+    padding: 20px 20px 20px 20px;
+    overflow-y: auto;
+}
+
+.editor_content-date {
+    color: #9c9c9c;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.editor_content-title {
+    font-size: 50px;
+    margin-bottom: 20px;
+    font-family: "Roboto", sans-serif;
+    border: none;
+    resize: none;
+    field-sizing: content;
+    min-width: 800px;
+    max-width: 800px;
+    min-height: 60px;
+}
+
+.editor_content-title:focus {
+    outline: none;
+}
+
+.editor_content-text {
+    font-size: 20px;
+    border: none;
+    resize: none;
+    font-family: "Roboto", sans-serif;
+    field-sizing: content;
+    min-width: 800px;
+    max-width: 800px;
+    min-height: 500px;
+}
+
+.editor_content-text:focus {
+    outline: none;
+}
+
+.shadow {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.75);
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-create {
+    width: 500px;
+    height: fit-content;
+    background: white;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.form-create__title,
+.form-create__desc {
+    padding: 10px;
+    font-family: "Roboto", sans-serif;
+    resize: none;
+    border-radius: 10px;
+    border: none;
+    border: 1px solid darkgray;
+}
+
+.form-create__title,
+.form-create__desc:focus {
+    outline: none;
+}
+
+.form-create__btn {
+    padding: 10px;
+    background: #856cc3;
+    color: white;
+    border-radius: 10px;
+    font-family: "Roboto", sans-serif;
+}
+
+.form-create__btn:hover {
+    color: lightgray;
+    transition: 0.2s ease;
+}
+
+.form-create__close__btn {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    background: #856cc3;
+    color: white;
+    border-radius: 50%;
+    font-family: "Roboto", sans-serif;
+    right: -10px;
+    top: -10px;
+    font-size: 25px;
+}
+
+.form-create__close__btn:hover {
+    color: lightgray;
+    transition: 0.2s ease;
+}

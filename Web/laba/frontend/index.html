@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Document</title>
+</head>
+<body>
+    <div class="main" id="main">
+        <div class="sidebar">
+            <div class="sidebar__icon" id="hide"> <img src = "burger-menu.png" height="30" width="30"> </div>
+        </div>
+        <div class="navbar">
+            <div class="navbar__controlpanel">
+                <div>Сортировка</div>
+                <input class="navbar__controlpanel-input" type="text" placeholder="Поиск заметок">
+                <button class="create-btn" id="create-btn">+</button>
+            </div>
+            <div class="navbar__content" id="navbar__content">
+                <!-- <div class="navbar__content-note active-note">
+                    <div class="navbar__content-note-date">
+                        <div class="num">18</div>
+                        <div class="word">пон</div>
+                    </div>
+                    <div class="navbar__content-note-textpiece">
+                        <b>Lorem ipsum</b>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    </div>
+                </div>
+                <div class="navbar__content-note">
+                    <div class="navbar__content-note-date">
+                        <div class="num">18</div>
+                        <div class="word">пон</div>
+                        <div class="fullDate" id="full-date">пон</div>
+                    </div>
+                    <div class="navbar__content-note-textpiece">
+                        <b class="navbar__content-note-textpiece-title">Lorem ipsum</b>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    </div>
+                </div>
+                 -->
+            </div>
+        </div>
+        <div class="editor">
+            <div class="editor__top">
+                <div class="editor__top-switch">
+                    <button id="back-btn">&lt;</button>
+                    <button id="next-btn">&gt;</button>
+                </div>
+                <button class="trash-can" id="trash-can"> <img src="799497020a0f98e4b210b9da1d05bef1.jpg" width="30" height="30"></button>
+            </div>
+            <div class="editor__tools">
+                <button data-tiptap-button="bold">Bold</button>
+                <button data-tiptap-button="italic">Italic</button>
+                <button data-tiptap-button="strike">Strike</button>
+                <button data-tiptap-button="code">Code</button>
+                <button data-tiptap-button="h1">H1</button>
+                <button data-tiptap-button="h2">H2</button>
+                <button data-tiptap-button="bulletList">Bullet List</button>
+                <button data-tiptap-button="orderedList">Ordered List</button>
+                <button data-tiptap-button="blockquote">Blockquote</button>
+                <button data-tiptap-button="codeBlock">Code Block</button>
+            </div>
+            <div class="editor__content" id="editor__content">
+                <!-- <textarea class="editor_content-title" placeholder="Название" name="editable-title" id="123"></textarea> -->
+                <!-- <textarea class="editor_content-text" placeholder="Напишите что-нибудь..." name="editable" id="1234"></textarea> -->
+            </div>
+        </div>
+    </div>
+    <div class="shadow" id="shadow">
+        <form class="form-create">
+            <input class="form-create__title" id="form-create__title" type="text" placeholder="Название заметки">
+            <textarea class="form-create__desc" id="form-create__desc" placeholder="Напишите что-нибудь" rows="15"></textarea>
+            <button class="form-create__btn" id="save-btn">Сохранить</button>
+            <button class="form-create__close__btn" id="close-btn">x</button>
+        </form>
+    </div>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>
