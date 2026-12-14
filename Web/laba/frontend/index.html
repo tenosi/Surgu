@@ -6,43 +6,23 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
     <title>Document</title>
 </head>
 <body>
     <div class="main" id="main">
         <div class="sidebar">
-            <div class="sidebar__icon" id="hide"> <img src = "burger-menu.png" height="30" width="30"> </div>
+            <div class="sidebar__icon" id="hide">
+                <img src="burger-menu.png" alt="burger" width="40" height="40">
+            </div>
         </div>
         <div class="navbar">
             <div class="navbar__controlpanel">
                 <div>Сортировка</div>
-                <input class="navbar__controlpanel-input" type="text" placeholder="Поиск заметок">
+                <input class="navbar__controlpanel-input" type="text" id="search" placeholder="Поиск заметок">
                 <button class="create-btn" id="create-btn">+</button>
             </div>
             <div class="navbar__content" id="navbar__content">
-                <!-- <div class="navbar__content-note active-note">
-                    <div class="navbar__content-note-date">
-                        <div class="num">18</div>
-                        <div class="word">пон</div>
-                    </div>
-                    <div class="navbar__content-note-textpiece">
-                        <b>Lorem ipsum</b>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    </div>
-                </div>
-                <div class="navbar__content-note">
-                    <div class="navbar__content-note-date">
-                        <div class="num">18</div>
-                        <div class="word">пон</div>
-                        <div class="fullDate" id="full-date">пон</div>
-                    </div>
-                    <div class="navbar__content-note-textpiece">
-                        <b class="navbar__content-note-textpiece-title">Lorem ipsum</b>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    </div>
-                </div>
-                 -->
             </div>
         </div>
         <div class="editor">
@@ -51,7 +31,9 @@
                     <button id="back-btn">&lt;</button>
                     <button id="next-btn">&gt;</button>
                 </div>
-                <button class="trash-can" id="trash-can"> <img src="799497020a0f98e4b210b9da1d05bef1.jpg" width="30" height="30"></button>
+                <button class="trash-can" id="trash-can">
+                    <img src="799497020a0f98e4b210b9da1d05bef1.jpg" alt="trash-can" width="37.5" height="45">
+                </button>
             </div>
             <div class="editor__tools">
                 <button data-tiptap-button="bold">Bold</button>
@@ -66,8 +48,6 @@
                 <button data-tiptap-button="codeBlock">Code Block</button>
             </div>
             <div class="editor__content" id="editor__content">
-                <!-- <textarea class="editor_content-title" placeholder="Название" name="editable-title" id="123"></textarea> -->
-                <!-- <textarea class="editor_content-text" placeholder="Напишите что-нибудь..." name="editable" id="1234"></textarea> -->
             </div>
         </div>
     </div>

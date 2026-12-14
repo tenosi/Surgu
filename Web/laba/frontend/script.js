@@ -1,16 +1,29 @@
 import { Editor } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
+import { getNotes, createNote } from './db.js'
+import debounce from 'lodash/debounce'
+import { method } from 'lodash'
+
+const saveNote = debounce((id,description)=>{
+    fetch(`http://127.0.0.1:3000/notes/${id}`,{
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({description})
+    })
+},500)
 
 const editor = new Editor({
     element: document.querySelector('#editor__content'),
     extensions: [StarterKit],
     content: '',
-    onUpdate: ()=>{
-        if (!currentNote) return
-        
-        currentNote.desc = editor.getJSON()
-        localStorage.setItem(NOTES_KEY, JSON.stringify(notes))
-    }
+    onUpdate: () => {
+        if (!currentNote || !currentNote.id) return
+
+        currentNote.description = editor.getJSON()
+        saveNote(currentNote.id, currentNote.description)
+
+        const note = currentNote
+}
 })
 
 const buttons = document.querySelectorAll('[data-tiptap-button]')
@@ -95,7 +108,16 @@ const date = new Date().toISOString().slice(0, 10)
 const NOTES_KEY = 'notes'
 const backBtn = document.getElementById('back-btn')
 const nextBtn = document.getElementById('next-btn')
+const searchInput = document.getElementById('search')
+const deleteBtn = document.getElementById('trash-can')
 
+searchInput.addEventListener('input',()=>{
+    const query = searchInput.value.toLowerCase()
+    navbarEl.querySelectorAll('.navbar__content-note').forEach((el, i)=>{
+        const match = notes[i].title.toLowerCase().includes(query)
+        el.style.display = match ? '': 'none'
+    })
+})
 
 iconHide.addEventListener('click', () => {
     main.classList.toggle('main_navbar-hidden')
@@ -113,26 +135,57 @@ closeBtn.addEventListener('click', (e) => {
     modal.style.display = 'none'
 })
 
-saveBtn.addEventListener('click', (e) => {
+saveBtn.addEventListener('click', async (e) => {
     e.preventDefault()
-    const titleValue = title.value || 'Новая заметка'
-    const descValue = desc.value
-    const dateValue = date
-
-    notes.unshift(
-        {
-            title: titleValue,
-            desc: descValue,
-            date: dateValue
+    const note = {
+        title: title.value || "Новая заметка",
+        description: {
+            content: [{
+                type: 'paragraph',
+                content: [{
+                    text: desc.value,
+                    type: 'text'
+                }]
+            }],
+            type: 'doc'
+        },
+        date: date
+    }
+    try {
+        const res = await createNote(note)
+        if (res.status === false) {
+            console.log("что-то пошло не так при сохранении")
+            return
         }
-    )
+        notes.unshift(res.data)
+        currentNote = res.data
+        editor.commands.setContent(currentNote.description)
+    } catch (e) {
+        console.log(e)
+    }
     modal.style.display = 'none'
-    localStorage.setItem('notes', JSON.stringify(notes))
     renderNavbar()
 })
 
+deleteBtn.addEventListener('click',()=>{  /*При нажатии на кнопку происходят следу дейсив*/
+    if (!currentNote) return
 
-const notes = initDB()
+    const id = currentNote.id 
+    saveNote.cancel()
+    const index = notes.indexOf(currentNote)
+    notes.splice(index,1)
+
+    currentNote = notes[index] || notes[index-1] || null
+    editor.commands.setContent(currentNote ? currentNote.description : '')
+    renderNavbar()
+
+    if (id){
+        fetch(`http://127.0.0.1:3000/notes/${id}`,{method: 'DELETE'})
+    }
+})
+
+
+const notes = await initDB()
 
 const days = [
     'вск',
@@ -143,11 +196,6 @@ const days = [
     'пт',
     'сб'
 ]
-
-function initDB() {
-    const items = localStorage.getItem(NOTES_KEY)
-    return JSON.parse(items || '[]')
-}
 
 function objToHTML(obj) {
     const mainEl = document.createElement('div')
@@ -190,10 +238,18 @@ function objToHTML(obj) {
 }
 
 let currentNote = notes[0] || null
-if (currentNote){
-    editor.commands.setContent(currentNote.desc)
+if (currentNote) {
+    editor.commands.setContent(currentNote.description)
 }
 
+async function initDB() {
+    try {
+        return await getNotes()
+    } catch (e) {
+        console.log(e)
+        return []
+    }
+}
 
 const navbarEl = document.getElementById('navbar__content')
 
@@ -206,41 +262,27 @@ function renderNavbar() {
         }
         noteHTML.addEventListener('click', () => {
             currentNote = note
-            editor.commands.setContent(currentNote.desc)
+            editor.commands.setContent(currentNote.description)
             renderNavbar()
         })
         navbarEl.appendChild(noteHTML)
     }
 }
 
-function changeNote(index){
-    if (index<0 || index>=notes.length) return
+function changeNote(index) {
+    if (index < 0 || index >= notes.length) return
     currentNote = notes[index]
-    editor.commands.setContent(currentNote.desc)
+    editor.commands.setContent(currentNote.description)
     renderNavbar()
 }
 
-backBtn.addEventListener('click', ()=>{
-    changeNote(notes.indexOf(currentNote)-1)
+backBtn.addEventListener('click', () => {
+    changeNote(notes.indexOf(currentNote) - 1)
 })
 
-nextBtn.addEventListener('click', ()=>{
-    changeNote(notes.indexOf(currentNote)+1)
+nextBtn.addEventListener('click', () => {
+    changeNote(notes.indexOf(currentNote) + 1)
 })
 
-const trashCan = document.getElementById('trash-can')
-
-trashCan.addEventListener('click',()=>{
-    if (!currentNote) return
-
-    const index = notes.indexOf(currentNote)
-    notes.splice(index,1)
-    localStorage.setItem(NOTES_KEY,JSON.stringify(notes))
-
-    currentNote = notes[index] || notes[index-1] || null
-
-    editor.commands.setContent(currentNote ? currentNote.desc: '')
-    renderNavbar()
-})
 
 renderNavbar()
