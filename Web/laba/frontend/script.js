@@ -154,7 +154,7 @@ saveBtn.addEventListener('click', async (e) => {
     try {
         const res = await createNote(note)
         if (res.status === false) {
-            console.log("что-то пошло не так при сохранении")
+            console.log("Ошибка")
             return
         }
         notes.unshift(res.data)

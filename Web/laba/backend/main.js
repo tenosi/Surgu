@@ -26,7 +26,6 @@ const server = createServer(async (req, res) => {
     return
 }
 
-    // Handle browser preflight OPTIONS request
     if (req.method === 'OPTIONS') {
         res.writeHead(204);
         res.end();
@@ -45,10 +44,8 @@ const server = createServer(async (req, res) => {
         const result = await createNote(parsedData)
         res.end(JSON.stringify(result))
         return
-        //res.end("hellow wlskm\n")
     }
 
-    //await getNotes()
     if (req.method === 'GET' && req.url === '/notes') {
         try {
             const { rows } = await getNotes()
